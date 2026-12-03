@@ -4,15 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>رواق مكين | مرحلة يافع - الفصل الدراسي الأول</title>
-  <!-- استدعاء خط تجوال والقاهرة العربي الملائم لليافعين -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-  <!-- استدعاء مكتبة Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- استدعاء أيقونات Lucide -->
   <script src="https://unpkg.com/lucide@latest"></script>
-
   <script>
     tailwind.config = {
       theme: {
@@ -43,80 +39,36 @@
       color: #1E293B;
       scroll-behavior: smooth;
     }
-    /* تخصيص شريط التمرير */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #E2E8F0;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #94A3B8;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #0D9488;
-    }
     .lesson-card {
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .lesson-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 24px -8px rgba(15, 41, 66, 0.12);
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-      animation: fadeIn 0.35s ease-out forwards;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -8px rgba(15, 41, 66, 0.12);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- الشريط العلوي (Header) -->
+  <!-- الشريط العلوي -->
   <header class="bg-gradient-to-l from-makeen-navy via-makeen-blue to-makeen-teal text-white shadow-lg sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
-      <!-- الشعار والعنوان -->
       <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shadow-inner">
-          <i data-lucide="compass" class="w-7 h-7 text-amber-300"></i>
+        <div class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center">
+          <i data-lucide="compass" class="w-6 h-6 text-amber-300"></i>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">رواق مكين</h1>
-            <span class="px-2.5 py-0.5 text-xs font-bold bg-amber-400 text-makeen-navy rounded-full">جيل قوي أمين</span>
+            <h1 class="text-xl sm:text-2xl font-extrabold">رواق مكين</h1>
+            <span class="px-2.5 py-0.5 text-xs font-bold bg-amber-400 text-makeen-navy rounded-full">مرحلة يافع</span>
           </div>
-          <p class="text-xs sm:text-sm text-sky-100 font-medium">مرحلة يافع (10 - 12 سنة) • الفصل الدراسي الأول</p>
+          <p class="text-xs sm:text-sm text-sky-100">الفصل الدراسي الأول • الأسبوع العاشر إلى الخامس والعشرين</p>
         </div>
       </div>
 
-      <!-- شريط التقدم والإنجاز -->
-      <div class="flex items-center gap-3 sm:gap-5 bg-white/10 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/15 w-full sm:w-auto justify-between sm:justify-end">
-        <div class="flex items-center gap-2">
-          <div class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300 font-extrabold text-sm" id="points-badge">
-            0
-          </div>
-          <div class="text-right">
-            <p class="text-[11px] text-sky-100">نقاط الإنجاز</p>
-            <p class="text-xs font-bold text-white" id="rank-label">مبتدئ طموح</p>
-          </div>
-        </div>
-
-        <div class="h-8 w-px bg-white/20"></div>
-
-        <div class="min-w-[120px] sm:min-w-[150px]">
-          <div class="flex justify-between text-xs mb-1">
-            <span class="text-sky-100">إنجاز الأسبوع 10</span>
-            <span class="font-bold text-amber-300" id="progress-percent">0%</span>
-          </div>
-          <div class="w-full h-2.5 bg-makeen-navy/60 rounded-full overflow-hidden p-0.5">
-            <div id="progress-bar" class="h-full bg-gradient-to-l from-amber-300 to-teal-300 rounded-full transition-all duration-500" style="width: 0%"></div>
-          </div>
-        </div>
+      <div class="flex items-center gap-3 bg-white/10 px-4 py-2 rounded-2xl border border-white/15">
+        <span class="text-xs text-sky-100">الدروس المنجزة:</span>
+        <span id="completed-count" class="text-sm font-extrabold text-amber-300">0</span>
       </div>
     </div>
   </header>
@@ -124,1199 +76,285 @@
   <!-- المحتوى الرئيسي -->
   <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-    <!-- القائمة الجانبية للأسابيع (من الأسبوع 10 حتى 27) -->
-    <aside class="lg:col-span-3 space-y-4">
+    <!-- القائمة الجانبية للأسابيع (10 إلى 25) -->
+    <aside class="lg:col-span-4">
       <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 p-4 sticky top-24">
         <div class="flex items-center justify-between mb-3 pb-3 border-b border-slate-100">
           <div class="flex items-center gap-2">
             <i data-lucide="calendar-days" class="w-5 h-5 text-makeen-teal"></i>
-            <h2 class="font-extrabold text-makeen-navy text-base">التقويم الدراسي</h2>
+            <h2 class="font-extrabold text-makeen-navy text-base">الأسابيع الدراسية</h2>
           </div>
-          <span class="text-xs bg-teal-50 text-makeen-teal font-bold px-2.5 py-1 rounded-xl">الأسبوع 10 - 27</span>
+          <span class="text-xs bg-teal-50 text-makeen-teal font-bold px-2.5 py-1 rounded-xl">10 - 25</span>
         </div>
 
-        <p class="text-xs text-slate-500 mb-3 leading-relaxed">
-          اختر الأسبوع الدراسي لاستعراض خطة المواد والمواعيد، أو تصفح الدروس التفاعلية للأسبوع العاشر.
-        </p>
-
-        <!-- قائمة الأسابيع القابلة للتمرير -->
-        <div id="weeks-list" class="space-y-1.5 max-h-[340px] lg:max-h-[540px] overflow-y-auto pl-1">
-          <!-- يتم تعبئتها بواسطة JavaScript -->
-        </div>
-
-        <!-- تنبيه الإجازة -->
-        <div class="mt-4 p-3 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-start gap-2.5">
-          <i data-lucide="sun" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
-          <div class="text-xs text-amber-900">
-            <span class="font-bold block">إجازة منتصف العام:</span>
-            من 26 ديسمبر إلى 15 يناير (بعد الأسبوع 27).
-          </div>
-        </div>
+        <div id="weeks-list" class="space-y-1.5 max-h-[540px] overflow-y-auto pl-1"></div>
       </div>
     </aside>
 
-    <!-- منطقة العرض الرئيسية -->
-    <main class="lg:col-span-9 space-y-6" id="main-content-area">
-      <!-- يتم تحديث المحتوى ديناميكياً حسب الأسبوع المختار -->
-    </main>
-
+    <!-- عرض الأسبوع وعناوين الدروس فقط -->
+    <main class="lg:col-span-8 space-y-5" id="main-content-area"></main>
   </div>
 
-  <!-- نافذة منبثقة لعرض تفاصيل الدرس الكاملة (Modal) -->
-  <div id="lesson-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-3xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto animate-fade-in">
-      <!-- رأس النافذة -->
-      <div id="modal-header" class="bg-gradient-to-l from-makeen-navy to-makeen-blue text-white p-5 sm:p-6 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div id="modal-icon-box" class="w-11 h-11 rounded-2xl bg-white/15 flex items-center justify-center">
-            <i data-lucide="book-open" class="w-6 h-6 text-amber-300"></i>
-          </div>
-          <div>
-            <span id="modal-subject-tag" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white/20 text-amber-200">المادة</span>
-            <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold mt-1">عنوان الدرس</h3>
-          </div>
-        </div>
-        <button onclick="closeLessonModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/25 text-white transition">
-          <i data-lucide="x" class="w-6 h-6"></i>
-        </button>
-      </div>
-
-      <!-- جسم النافذة -->
-      <div id="modal-body" class="p-5 sm:p-7 space-y-5 max-h-[72vh] overflow-y-auto text-slate-700 leading-relaxed">
-        <!-- محتوى الدرس التفصيلي -->
-      </div>
-
-      <!-- تذييل النافذة -->
-      <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-        <button id="modal-complete-btn" onclick="toggleLessonFromModal()" class="flex items-center gap-2 px-5 py-2.5 rounded-2xl font-bold text-sm transition shadow-sm">
-          <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-          <span>إتمام هذا الدرس (+20 نقطة)</span>
-        </button>
-        <button onclick="closeLessonModal()" class="px-5 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm transition">
-          إغلاق
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- رسالة تنبيه عائمة (Toast Notification) بدلاً من alert -->
-  <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden transform transition-all duration-300">
-    <div class="bg-makeen-navy text-white px-5 py-3.5 rounded-2xl shadow-xl border border-teal-400/30 flex items-center gap-3">
-      <div class="w-8 h-8 rounded-full bg-teal-500/20 flex items-center justify-center text-teal-300">
-        <i data-lucide="sparkles" class="w-5 h-5"></i>
-      </div>
-      <p id="toast-message" class="text-sm font-bold">تم تحديث إنجازك بنجاح!</p>
-    </div>
-  </div>
-
-  <!-- التذييل -->
-  <footer class="bg-white border-t border-slate-200 py-5 mt-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center text-xs sm:text-sm text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <p class="font-bold text-makeen-navy">برنامج رواق مكين • مرحلة يافع (الفصل الدراسي الأول)</p>
-      <p>منصة تعليمية تفاعلية لترسيخ العقيدة والسيرة والأخلاق والمهارات</p>
+  <footer class="bg-white border-t border-slate-200 py-4 mt-10">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-500">
+      رواق مكين • مرحلة يافع (الفصل الدراسي الأول)
     </div>
   </footer>
 
-  <!-- المنطق البرمجي والبيانات -->
   <script>
-    // =========================================================================
-    // 1. بيانات دروس الأسبوع العاشر التفصيلية (من 22 إلى 28 أغسطس)
-    // =========================================================================
-    const week10Lessons = [
-      {
-        id: 'w10-aqeedah-1',
-        subject: 'أعرف ديني',
-        title: 'الإيمان بالرسل عليهم السلام',
-        icon: 'sparkles',
-        color: 'teal',
-        badgeColor: 'bg-teal-100 text-teal-800',
-        borderColor: 'border-teal-200',
-        summary: 'التصديق الجازم بأن الله بعث في كل أمة رسولاً يدعوهم إلى عبادة الله وحده لا شريك له، والكفر بما يُعبد من دونه، وأنهم صادقون مبلّغون.',
-        keyPoints: [
-          'الإيمان بالرسل هو الركن الرابع من أركان الإيمان الستة.',
-          'الرسل بشر اصطفاهم الله بالوحي لتبليغ رسالته وهداية الناس.',
-          'أول الرسل نوح عليه السلام، وخاتمهم وأفضلهم نبينا محمد ﷺ.',
-          'أولو العزم من الرسل خمسة: نوح، إبراهيم، موسى، عيسى، ومحمد عليهم الصلاة والسلام.'
-        ],
-        values: 'محبة جميع الأنبياء والرسل وتوقيرهم، وعدم التفريق بينهم في الإيمان، والاقتداء بصبرهم وثباتهم على الحق.',
-        memorize: 'قال الله تعالى: ﴿وَلَقَدْ بَعَثْنَا فِي كُلِّ أُمَّةٍ رَّسُولًا أَنِ اعْبُدُوا اللَّهَ وَاجْتَنِبُوا الطَّاغُوتَ﴾ [النحل: 36].',
-        detailedContent: `
-          <div class="space-y-4">
-            <div class="p-4 rounded-2xl bg-teal-50 border border-teal-100">
-              <h4 class="font-extrabold text-teal-900 mb-1">معنى الإيمان بالرسل:</h4>
-              <p class="text-sm text-teal-800">هو التصديق الجازم بأن الله تعالى أرسل إلى كل أمة رسولاً منهم يدعوهم إلى عبادة الله وحده وترك عبادة ما سواه، وأن جميع الرسل صادقون مصدّقون، بارّون راشدون، أتقياء أمناء، بلّغوا جميع ما أرسلهم الله به.</p>
-            </div>
-            <div>
-              <h4 class="font-extrabold text-makeen-navy mb-2">ماذا يتضمن الإيمان بالرسل؟</h4>
-              <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700">
-                <li><strong>الإيمان بأن رسالتهم حق من الله تعالى:</strong> فمن كفر برسول واحد فقد كفر بجميع الرسل.</li>
-                <li><strong>الإيمان بمن علمنا اسمه منهم:</strong> مثل آدم، نوح، إبراهيم، موسى، عيسى، ومحمد ﷺ (وعدد المذكورين في القرآن 25 نبياً ورسولاً). ومن لم نعلم اسمه نؤمن به إجمالاً.</li>
-                <li><strong>تصديق ما صحّ عنهم من أخبار.</strong></li>
-                <li><strong>العمل بشريعة الرسول الخاتم نبينا محمد ﷺ:</strong> الذي أرسله الله للناس كافة.</li>
-              </ul>
-            </div>
-            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
-              <h4 class="font-extrabold text-amber-900 mb-1">أولو العزم من الرسل (5 أنبياء):</h4>
-              <p class="text-sm text-amber-800 font-semibold">نوح – إبراهيم – موسى – عيسى – محمد (عليهم الصلاة والسلام)، وسُمّوا بذلك لعظم صبرهم وثباتهم في الدعوة إلى الله.</p>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'w10-aqeedah-2',
-        subject: 'أعرف ديني',
-        title: 'أسماء الله الحسنى: العفوّ، الغفور، التوّاب',
-        icon: 'heart-handshake',
-        color: 'emerald',
-        badgeColor: 'bg-emerald-100 text-emerald-800',
-        borderColor: 'border-emerald-200',
-        summary: 'التعرف على سعة رحمة الله بعباده؛ فهو سبحانه يمحو الذنوب (العفوّ)، ويسترها ولا يفضح بها (الغفور)، ويوفق عباده للتوبة ويقبلها منهم (التوّاب).',
-        keyPoints: [
-          'العفوّ: الذي يمحو السيئات ويتجاوز عن المعاصي ويزيل أثرها كأن لم تكن.',
-          'الغفور: الذي يستر ذنوب عباده في الدنيا والآخرة ولا يعاقبهم عليها إذا تابوا.',
-          'التوّاب: الذي يوفق عباده للتوبة ثم يقبلها منهم مهما تكررت توبتهم الصادقة.',
-          'الفرق بين العفو والمغفرة: المغفرة ستر الذنب، أما العفو فهو محوه وإزالته تماماً.'
-        ],
-        values: 'عدم اليأس أو القنوط من رحمة الله، المبادرة إلى الاستغفار والتوبة، والعفو عن الناس ومسامحتهم.',
-        memorize: 'دعاء ليلة القدر: «اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي».',
-        detailedContent: `
-          <div class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
-                <h4 class="font-extrabold text-emerald-900 text-base mb-1">العفوّ</h4>
-                <p class="text-xs text-emerald-800">الذي يمحو الذنوب والخطايا من صحيفة العبد، فلا يُسأل عنها يوم القيامة.</p>
-              </div>
-              <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200">
-                <h4 class="font-extrabold text-sky-900 text-base mb-1">الغفور</h4>
-                <p class="text-xs text-sky-800">مأخوذ من المِغْفَر (غطاء الرأس في الحرب)، فهو يستر ذنب العبد ويقيه عذابه.</p>
-              </div>
-              <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200">
-                <h4 class="font-extrabold text-amber-900 text-base mb-1">التوّاب</h4>
-                <p class="text-xs text-amber-800">يتوب على عبده أولاً بأن يلهمه التوبة، ثم يتوب عليه ثانياً بقبولها ومضاعفة حسناته.</p>
-              </div>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-100">
-              <h4 class="font-extrabold text-makeen-navy mb-1">شروط التوبة النصوح:</h4>
-              <ol class="list-decimal list-inside text-sm space-y-1 text-slate-700">
-                <li>الإخلاص لله تعالى.</li>
-                <li>الإقلاع الفوري عن الذنب.</li>
-                <li>الندم على ما فات.</li>
-                <li>العزم الصادق على عدم العودة إليه، وردّ الحقوق إلى أهلها إن كانت تتعلق بالناس.</li>
-              </ol>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'w10-seerah',
-        subject: 'حياة النبي ﷺ',
-        title: 'إسلام حمزة وعمر بن الخطاب رضي الله عنهما',
-        icon: 'shield-check',
-        color: 'blue',
-        badgeColor: 'bg-blue-100 text-blue-800',
-        borderColor: 'border-blue-200',
-        summary: 'في السنة السادسة للبعثة، أعزّ الله الإسلام بإسلام أسدين من أبطال قريش: حمزة بن عبد المطلب عم النبي ﷺ، وعمر بن الخطاب الفاروق رضي الله عنهما.',
-        keyPoints: [
-          'سبب إسلام حمزة: غضبه لحمية القرابة عندما آذى أبو جهل النبي ﷺ عند الصفا، ثم شرح الله صدره للإسلام.',
-          'دعاء النبي ﷺ: «اللهم أعز الإسلام بأحب هذين الرجلين إليك: بأبي جهل أو بعمر بن الخطاب».',
-          'قصة إسلام عمر: خروجه متوشحاً سيفه، ثم سماعه آيات سورة طه في بيت أخته فاطمة بنت الخطاب وزوجها سعيد بن زيد.',
-          'أثر إسلامهما: خرج المسلمون في صفين إلى المسجد الحرام وصلّوا جهرة لأول مرة دون أن تجرؤ قريش على أذاهم.'
-        ],
-        values: 'الشجاعة في نصرة الحق، أثر القرآن الكريم في تليين القلوب، واستجابة الله لدعاء نبيه ﷺ.',
-        memorize: 'قال عبد الله بن مسعود رضي الله عنه: «ما زلنا أعزّة منذ أسلم عمر».',
-        detailedContent: `
-          <div class="space-y-4">
-            <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200">
-              <h4 class="font-extrabold text-blue-900 mb-1">أولاً: إسلام أسد الله حمزة بن عبد المطلب رضي الله عنه</h4>
-              <p class="text-sm text-blue-800">مرّ أبو جهل بالنبي ﷺ عند جبل الصفا فآذاه وشتمه، والنبي ﷺ ساكت لا يرد عليه. فرأت ذلك مولاة لعبد الله بن جدعان، فلما عاد حمزة من صيده متوشحاً قوسه أخبرته بما فعل أبو جهل بابن أخيه. فغضب حمزة ودخل المسجد وضرب أبا جهل بالقوس فشجّه، ثم أعلن إسلامه في دار الأرقم بن أبي الأرقم، فثبته الله وأصبح سيفاً من سيوف الإسلام.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
-              <h4 class="font-extrabold text-indigo-900 mb-1">ثانياً: إسلام الفاروق عمر بن الخطاب رضي الله عنه</h4>
-              <p class="text-sm text-indigo-800">بعد ثلاثة أيام من إسلام حمزة، استجاب الله دعاء نبيه ﷺ في عمر بن الخطاب. خرج عمر بسيفه قاصداً النبي ﷺ، فلقيه نُعيم بن عبد الله وأخبره بإسلام أخته فاطمة وزوجها سعيد بن زيد. فتوجه عمر لبيتهما فسمع خباب بن الأرت يقرأ سورة <strong>طه</strong>: ﴿طَهَ * مَا أَنْزَلْنَا عَلَيْكَ الْقُرْآنَ لِتَشْقَى﴾. فرقّ قلبه، واغتسل وقرأ الصحيفة، ثم ذهب إلى دار الأرقم وأعلن إسلامه، فكبّر المسلمون تكبيرة سُمعت في أرجاء مكة!</p>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'w10-tarbawi',
-        subject: 'بناء تربوي',
-        title: 'التوكل على الله (الجزء الثاني)',
-        icon: 'anchor',
-        color: 'cyan',
-        badgeColor: 'bg-cyan-100 text-cyan-800',
-        borderColor: 'border-cyan-200',
-        summary: 'التوكل الحقيقي يجمع بين أمرين: صدق اعتماد القلب على الله وتفويض الأمر إليه، مع الأخذ بالأسباب المشروعة والعمل الجاد.',
-        keyPoints: [
-          'التوكل لا يعني الكسل وترك العمل (التواكل)، بل بذل الجهد ثم انتظار النتيجة من الله.',
-          'مثال الطير: تغدو خماصاً (تخرج صباحاً جائعة باحثة عن الرزق) وتروح بطاناً (تعود شبعة).',
-          'من ثمرات التوكل: طمأنينة القلب، القوة النفسية، وكفاية الله للعبد وحفظه.',
-          'نماذج عملية لليافع: المذاكرة بجد ثم الدعاء والتوكل على الله قبل الاختبار.'
-        ],
-        values: 'الاجتهاد والمثابرة، عدم الخوف من المستقبل، واليقين بأن ما قدره الله هو الخير.',
-        memorize: 'قال الله تعالى: ﴿وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ﴾ [الطلاق: 3] أي: كافيه.',
-        detailedContent: `
-          <div class="space-y-4">
-            <div class="p-4 rounded-2xl bg-cyan-50 border border-cyan-200">
-              <h4 class="font-extrabold text-cyan-900 mb-1">الفرق بين التوكل والتواكل:</h4>
-              <p class="text-sm text-cyan-800"><strong>التوكل:</strong> عمل الجوارح بالأسباب + اعتماد القلب على الله.<br><strong>التواكل:</strong> ترك العمل والأسباب بحجة الاعتماد على الله، وهذا خطأ نهى عنه الإسلام.</p>
-            </div>
-            <div>
-              <h4 class="font-extrabold text-makeen-navy mb-2">كيف أطبق التوكل في حياتي اليومية؟</h4>
-              <ul class="list-disc list-inside text-sm space-y-1.5 text-slate-700">
-                <li><strong>في الدراسة:</strong> أراجع دروسي وأحل واجباتي، ثم أقول: «بسم الله توكلت على الله».</li>
-                <li><strong>عند الخروج من المنزل:</strong> أقول ذكر الخروج: «بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله».</li>
-                <li><strong>عند المرض:</strong> أتناول الدواء وأزور الطبيب، وأوقن أن الشافي هو الله وحده.</li>
-              </ul>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'w10-hadith',
-        subject: 'الأربعون النووية',
-        title: 'الحديث الخامس: النهي عن الابتداع في الدين',
-        icon: 'book-open-check',
-        color: 'amber',
-        badgeColor: 'bg-amber-100 text-amber-800',
-        borderColor: 'border-amber-200',
-        summary: 'عن أم المؤمنين عائشة رضي الله عنها قالت: قال رسول الله ﷺ: «مَنْ أَحْدَثَ فِي أَمْرِنَا هَذَا مَا لَيْسَ مِنْهُ فَهُوَ رَدٌّ». متفق عليه.',
-        keyPoints: [
-          'راوية الحديث: أم المؤمنين عائشة بنت أبي بكر الصديق رضي الله عنهما.',
-          'معنى (أحدث في أمرنا): اخترع وأدخل في دين الإسلام عبادة أو طريقة لم يأمر بها الله ولا رسوله.',
-          'معنى (فهو ردّ): أي مردود على صاحبه غير مقبول عند الله.',
-          'شرطا قبول العمل الصالح: الإخلاص لله تعالى، والمتابعة لسنة النبي ﷺ.'
-        ],
-        values: 'الالتزام بسنة النبي ﷺ، الحرص على التعلم الصحيح للدين، والابتعاد عن البدع والمحدثات.',
-        memorize: 'نص الحديث للحفظ: عن أم المؤمنين أم عبد الله عائشة رضي الله عنها قالت: قال رسول الله ﷺ: «مَنْ أَحْدَثَ فِي أَمْرِنَا هَذَا مَا لَيْسَ مِنْهُ فَهُوَ رَدٌّ». رواه البخاري ومسلم.',
-        detailedContent: `
-          <div class="space-y-4">
-            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-center">
-              <p class="text-xs font-bold text-amber-700 mb-1">نص الحديث الشريف</p>
-              <p class="text-base sm:text-lg font-extrabold text-makeen-navy leading-loose">
-                عَنْ أُمِّ الْمُؤْمِنِينَ أُمِّ عَبْدِ اللَّهِ عَائِشَةَ رَضِيَ اللَّهُ عَنْهَا قَالَتْ: قَالَ رَسُولُ اللَّهِ ﷺ: <br>
-                <span class="text-amber-700">«مَنْ أَحْدَثَ فِي أَمْرِنَا هَذَا مَا لَيْسَ مِنْهُ فَهُوَ رَدٌّ»</span><br>
-                <span class="text-xs font-normal text-slate-500">رَوَاهُ الْبُخَارِيُّ وَمُسْلِمٌ. وَفِي رِوَايَةٍ لِمُسْلِمٍ: «مَنْ عَمِلَ عَمَلًا لَيْسَ عَلَيْهِ أَمْرُنَا فَهُوَ رَدٌّ»</span>
-              </p>
-            </div>
-            <div>
-              <h4 class="font-extrabold text-makeen-navy mb-2">فوائد عظيمة من الحديث:</h4>
-              <ul class="list-disc list-inside text-sm space-y-1.5 text-slate-700">
-                <li><strong>كمال الدين الإسلامي:</strong> فقد أكمله الله لنا فلا يحتاج إلى زيادة أو نقصان.</li>
-                <li><strong>ميزان الأعمال الظاهرة:</strong> كما أن حديث «إنما الأعمال بالنيات» ميزان الأعمال الباطنة، فهذا الحديث ميزان الأعمال الظاهرة.</li>
-                <li><strong>الابتداع في الدنيا مباح:</strong> كاختراع الطائرات والحواسيب والأدوات النافعة؛ لأن النهي خاص بـ (أمرنا هذا) أي الدين والعبادات.</li>
-              </ul>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'w10-akhlaq',
-        subject: 'أخلاقي',
-        title: 'التفاؤل والابتسامة',
-        icon: 'smile',
-        color: 'orange',
-        badgeColor: 'bg-orange-100 text-orange-800',
-        borderColor: 'border-orange-200',
-        summary: 'التفاؤل هو حسن الظن بالله وتوقع الخير دائماً، والابتسامة هي مفتاح القلوب وصدقة جارية تنشر السعادة والمحبة بين الناس.',
-        keyPoints: [
-          'كان النبي ﷺ يحب الفأل الحسن (الكلمة الطيبة التي تبعث الأمل) ويكره التشاؤم.',
-          'الابتسامة في وجه أخيك المسلم عبادة وصدقة تؤجر عليها.',
-          'التفاؤل يمنح اليافع طاقة إيجابية لتجاوز الصعوبات الدراسية والاجتماعية.',
-          'التشاؤم يضعف الهمة ويجلب الحزن وسوء الظن بالله.'
-        ],
-        values: 'بشاشة الوجه، نشر الكلمة الطيبة، حسن الظن بالله، ومساعدة الآخرين على تجاوز إحباطهم.',
-        memorize: 'قال رسول الله ﷺ: «تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ» [رواه الترمذي].',
-        detailedContent: `
-          <div class="space-y-4">
-            <div class="p-4 rounded-2xl bg-orange-50 border border-orange-200">
-              <h4 class="font-extrabold text-orange-900 mb-1">هدي النبي ﷺ في التفاؤل والابتسامة:</h4>
-              <p class="text-sm text-orange-800">قال الصحابي الجليل جرير بن عبد الله رضي الله عنه: «ما حجبني النبي ﷺ منذ أسلمت، ولا رآني إلا تبسّم في وجهي». وكان ﷺ حتى في أصعب المواقف (مثل غار ثور يوم الهجرة) متفائلاً واثقاً بنصر الله، قائلاً لصاحبه أبي بكر: ﴿لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا﴾.</p>
-            </div>
-            <div>
-              <h4 class="font-extrabold text-makeen-navy mb-2">تحدي الأسبوع العملي:</h4>
-              <p class="text-sm text-slate-700">ابدأ يومك بابتسامة صادقة في وجه والديك وإخوتك، وقل كلمة مشجعة لزملائك في المدرسة أو المسجد.</p>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'w10-maharat',
-        subject: 'مهاراتي',
-        title: 'مهارة التعلم الذاتي',
-        icon: 'rocket',
-        color: 'indigo',
-        badgeColor: 'bg-indigo-100 text-indigo-800',
-        borderColor: 'border-indigo-200',
-        summary: 'القدرة على اكتساب المعارف والمهارات الجديدة بنفسك بدافع داخلي وشغف، دون انتظار من يجبرك على القراءة أو البحث.',
-        keyPoints: [
-          'أهمية التعلم الذاتي: يبني شخصية مستقلة ومبدعة تواكب العصر وتنفع أمتها.',
-          'خطوات التعلم الذاتي: حدد هدفك، اختر مصادر موثوقة، نظّم وقتك، وطبّق ما تعلمته.',
-          'أدوات التعلم الذاتي لليافع: الكتب النافعة، الموسوعات العلمية، المنصات التعليمية الموثوقة، وسؤال أهل الخبرة.',
-          'قاعدة ذهبية: علّم غيرك ما تعلمته لكي يرسخ في ذهنك.'
-        ],
-        values: 'الفضول المعرفي الإيجابي، تنظيم الوقت، الاستمرارية، وتحمل المسؤولية.',
-        memorize: 'قال الله تعالى: ﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾ [طه: 114].',
-        detailedContent: `
-          <div class="space-y-4">
-            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
-              <h4 class="font-extrabold text-indigo-900 mb-1">لماذا نحتاج مهارة التعلم الذاتي؟</h4>
-              <p class="text-sm text-indigo-800">المدرسة والحلقة تعطيك المفاتيح الأساسية، أما المتفوقون والمبدعون فهم الذين يواصلون البحث والقراءة وتطوير مهاراتهم بأنفسهم في البرمجة، اللغات، القراءة، وحفظ القرآن.</p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div class="p-3 rounded-xl bg-slate-100">
-                <span class="font-bold text-makeen-navy text-sm block mb-1">1. حدد شغفك وهدفك</span>
-                <p class="text-xs text-slate-600">اختر موضوعاً نافعاً تحبه (مثلاً: سيرة صحابي، مهارة حاسوبية، تجربة علمية).</p>
-              </div>
-              <div class="p-3 rounded-xl bg-slate-100">
-                <span class="font-bold text-makeen-navy text-sm block mb-1">2. خصص 20 دقيقة يومياً</span>
-                <p class="text-xs text-slate-600">قليل دائم خير من كثير منقطع؛ دوّن ملخصاً صغيراً لما تعلمته في دفترك.</p>
-              </div>
-            </div>
-          </div>
-        `
-      }
-    ];
-
-    // =========================================================================
-    // 2. بيانات الأسابيع الدراسية من الأسبوع 10 إلى الأسبوع 27 حسب التقويم
-    // =========================================================================
-    const calendarWeeks = [
+    const curriculumWeeks = [
       {
         weekNum: 10,
         title: 'الأسبوع العاشر',
-        dates: '22 - 28 أغسطس',
-        isInteractive: true,
-        tag: 'الأسبوع الحالي',
-        subjects: {
-          'أعرف ديني': 'الإيمان بالرسل • العفو الغفور التواب',
-          'حياة النبي ﷺ': 'إسلام حمزة وعمر رضي الله عنهما',
-          'بناء تربوي': 'التوكل على الله (الجزء الثاني)',
-          'الأربعون النووية': 'الحديث 5: من أحدث في أمرنا هذا ما ليس منه فهو رد',
-          'أخلاقي': 'التفاؤل والابتسامة',
-          'مهاراتي': 'مهارة التعلم الذاتي'
-        }
+        dates: '22 أغسطس - 28 أغسطس',
+        lessons: [
+          { id: 'w10-1', track: 'حياة النبي وشمائله', lessonNum: '17', title: 'رحلة الطائف - الإسراء والمعراج' },
+          { id: 'w10-2', track: 'أعرف ديني', lessonNum: '18', title: 'اسم الله الرقيب' }
+        ]
       },
       {
         weekNum: 11,
         title: 'الأسبوع الحادي عشر',
         dates: '29 أغسطس - 4 سبتمبر',
-        isInteractive: false,
-        tag: 'قادم',
-        subjects: {
-          'أعرف ديني': 'مراجعة وتطبيقات الإيمان بالرسل وأسماء الله الحسنى',
-          'حياة النبي ﷺ': 'مقاطعة قريش لبني هاشم في الشِّعب',
-          'بناء تربوي': 'الصبر والثبات على المبادئ',
-          'الأربعون النووية': 'الحديث 6: إن الحلال بيّن وإن الحرام بيّن',
-          'أخلاقي': 'الوفاء بالعهد والوعد',
-          'مهاراتي': 'مهارة إدارة الوقت وتحديد الأولويات'
-        }
+        lessons: [
+          { id: 'w11-1', track: 'حياة النبي وشمائله', lessonNum: '19', title: 'بيعتا العقبة' },
+          { id: 'w11-2', track: 'أعرف ديني', lessonNum: '20', title: 'اسم الله القريب المجيب' }
+        ]
       },
       {
         weekNum: 12,
         title: 'الأسبوع الثاني عشر',
-        dates: '5 - 11 سبتمبر',
-        isInteractive: false,
-        tag: 'قادم',
-        subjects: {
-          'أعرف ديني': 'الإيمان باليوم الآخر (مقدمات وعلامات)',
-          'حياة النبي ﷺ': 'نقض الصحيفة وعام الحزن (وفاة أبي طالب وخديجة)',
-          'بناء تربوي': 'الرضا بقضاء الله وقدره',
-          'الأربعون النووية': 'الحديث 7: الدين النصيحة',
-          'أخلاقي': 'بر الوالدين والإحسان إليهما',
-          'مهاراتي': 'مهارة العمل الجماعي وروح الفريق'
-        }
+        dates: '5 سبتمبر - 11 سبتمبر',
+        lessons: [
+          { id: 'w12-1', track: 'حياة النبي وشمائله', lessonNum: '21', title: 'الهجرة للمدينة' },
+          { id: 'w12-2', track: 'أعرف ديني', lessonNum: '22', title: 'اسم الله العفو الغفور التواب' }
+        ]
       },
       {
         weekNum: 13,
         title: 'الأسبوع الثالث عشر',
-        dates: '12 - 18 سبتمبر',
-        isInteractive: false,
-        tag: 'قادم',
-        subjects: {
-          'أعرف ديني': 'أهوال يوم القيامة والشفاعة',
-          'حياة النبي ﷺ': 'رحلة النبي ﷺ إلى الطائف وثباته',
-          'بناء تربوي': 'الهمة العالية وعدم الاستسلام',
-          'الأربعون النووية': 'الحديث 8: أمرت أن أقاتل الناس...',
-          'أخلاقي': 'الحلم وكظم الغيظ',
-          'مهاراتي': 'مهارة حل المشكلات واتخاذ القرار'
-        }
+        dates: '12 سبتمبر - 18 سبتمبر',
+        lessons: [
+          { id: 'w13-1', track: 'أخلاقي', lessonNum: '23', title: 'آداب الضيافة والكرم' },
+          { id: 'w13-2', track: 'أعرف ديني', lessonNum: '24', title: 'الإيمان بالملائكة عليهم السلام' }
+        ]
       },
       {
         weekNum: 14,
         title: 'الأسبوع الرابع عشر',
-        dates: '19 - 25 سبتمبر',
-        isInteractive: false,
-        tag: 'اختبارات منتصف الفصل',
-        subjects: {
-          'أعرف ديني': 'مراجعة شاملة وتقييم منتصف الفصل الأول',
-          'حياة النبي ﷺ': 'مراجعة السيرة من البعثة إلى رحلة الطائف',
-          'بناء تربوي': 'وقفة محاسبة وتقييم السلوك',
-          'الأربعون النووية': 'تسميع ومراجعة الأحاديث (1 - 8)',
-          'أخلاقي': 'الأمانة والنزاهة في الاختبارات',
-          'مهاراتي': 'مهارات الاستذكار الفعّال'
-        }
+        dates: '19 سبتمبر - 25 سبتمبر',
+        lessons: [
+          { id: 'w14-1', track: 'أخلاقي', lessonNum: '25', title: 'توقير الكبير والمعلم' },
+          { id: 'w14-2', track: 'أعرف ديني', lessonNum: '26', title: 'الإيمان بالكتب السماوية' }
+        ]
       },
       {
         weekNum: 15,
         title: 'الأسبوع الخامس عشر',
         dates: '26 سبتمبر - 2 أكتوبر',
-        isInteractive: false,
-        tag: 'قادم',
-        subjects: {
-          'أعرف ديني': 'الجنة ونعيمها والنار وعذابها',
-          'حياة النبي ﷺ': 'معجزة الإسراء والمعراج وفرض الصلاة',
-          'بناء تربوي': 'تعظيم شعيرة الصلاة والمحافظة عليها',
-          'الأربعون النووية': 'الحديث 9: ما نهيتكم عنه فاجتنبوه',
-          'أخلاقي': 'الصدق في القول والعمل',
-          'مهاراتي': 'مهارة الإنصات والاستماع الفعّال'
-        }
+        lessons: [
+          { id: 'w15-1', track: 'أخلاقي', lessonNum: '27', title: 'خلق التواضع' },
+          { id: 'w15-2', track: 'أعرف ديني', lessonNum: '28', title: 'الإيمان بالرسل عليهم الصلاة والسلام' }
+        ]
       },
       {
         weekNum: 16,
         title: 'الأسبوع السادس عشر',
-        dates: '3 - 9 أكتوبر',
-        isInteractive: false,
-        tag: 'قادم',
-        subjects: {
-          'أعرف ديني': 'الإيمان بالقدر خيره وشره (مراتب القدر)',
-          'حياة النبي ﷺ': 'عرض النبي ﷺ نفسه على القبائل في مواسم الحج',
-          'بناء تربوي': 'حمل همّ الدعوة ونفع الآخرين',
-          'الأربعون النووية': 'الحديث 10: إن الله طيب لا يقبل إلا طيباً',
-          'أخلاقي': 'الكرم والجود والإيثار',
-          'مهاراتي': 'مهارة التحدث والإلقاء أمام الجمهور'
-        }
+        dates: '3 أكتوبر - 9 أكتوبر',
+        lessons: [
+          { id: 'w16-1', track: 'أخلاقي', lessonNum: '29', title: 'شكر النعم' },
+          { id: 'w16-2', track: 'مهاراتي', lessonNum: '30', title: 'التعامل السليم مع المال' }
+        ]
       },
       {
         weekNum: 17,
         title: 'الأسبوع السابع عشر',
-        dates: '10 - 16 أكتوبر',
-        isInteractive: false,
-        tag: 'قادم',
-        subjects: {
-          'أعرف ديني': 'ثمرات الإيمان بالقدر والرد على الشبهات',
-          'حياة النبي ﷺ': 'بيعة العقبة الأولى وإرسال مصعب بن عمير',
-          'بناء تربوي': 'القدوة الحسنة وتأثيرها في الأقران',
-          'الأربعون النووية': 'الحديث 11: دع ما يريبك إلى ما لا يريبك',
-          'أخلاقي': 'الحياء من الله ومن الناس',
-          'مهاراتي': 'مهارة التخطيط وكتابة الأهداف'
-        }
+        dates: '10 أكتوبر - 16 أكتوبر',
+        lessons: [
+          { id: 'w17-1', track: 'أخلاقي', lessonNum: '31', title: 'بر الوالدين (1)' },
+          { id: 'w17-2', track: 'مهاراتي', lessonNum: '32', title: 'التفكير الإبداعي' }
+        ]
       },
       {
         weekNum: 18,
         title: 'الأسبوع الثامن عشر',
-        dates: '17 - 23 أكتوبر',
-        isInteractive: false,
-        tag: 'قادم',
-        subjects: {
-          'أعرف ديني': 'نواقض الإيمان ومفسداته (مقدمة)',
-          'حياة النبي ﷺ': 'بيعة العقبة الثانية (بيعة النصرة)',
-          'بناء تربوي': 'المسؤولية والالتزام بالبيعة والعهد',
-          'الأربعون النووية': 'الحديث 12: من حسن إسلام المرء تركه ما لا يعنيه',
-          'أخلاقي': 'حفظ اللسان والبعد عن الغيبة والنميمة',
-          'مهاراتي': 'مهارة التفكير الناقد والتمييز'
-        }
+        dates: '17 أكتوبر - 23 أكتوبر',
+        lessons: [
+          { id: 'w18-1', track: 'أخلاقي', lessonNum: '33', title: 'بر الوالدين (2)' },
+          { id: 'w18-2', track: 'مهاراتي', lessonNum: '34', title: 'الطلاقة' }
+        ]
       },
       {
         weekNum: 19,
         title: 'الأسبوع التاسع عشر',
-        dates: '24 - 30 أكتوبر',
-        isInteractive: false,
-        tag: 'قادم',
-        subjects: {
-          'أعرف ديني': 'الشرك وأنواعه وخطورته',
-          'حياة النبي ﷺ': 'بداية هجرة الصحابة إلى المدينة (أبو سلمة، صهيب، عمر)',
-          'بناء تربوي': 'التضحية في سبيل الله والوطن والدين',
-          'الأربعون النووية': 'الحديث 13: لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه',
-          'أخلاقي': 'الأخوة الإيمانية وسلامة الصدر',
-          'مهاراتي': 'مهارة التكيف مع المتغيرات'
-        }
+        dates: '24 أكتوبر - 30 أكتوبر',
+        lessons: [
+          { id: 'w19-1', track: 'أخلاقي', lessonNum: '35', title: 'بر الوالدين (3)' },
+          { id: 'w19-2', track: 'مهاراتي', lessonNum: '36', title: 'المسؤولية 01' }
+        ]
       },
       {
         weekNum: 20,
         title: 'الأسبوع العشرون',
         dates: '31 أكتوبر - 6 نوفمبر',
-        isInteractive: false,
-        tag: 'قادم',
-        subjects: {
-          'أعرف ديني': 'الولاء والبراء في الإسلام',
-          'حياة النبي ﷺ': 'مؤامرة دار الندوة وهجرة النبي ﷺ وأبي بكر',
-          'بناء تربوي': 'حسن التخطيط مع صدق التوكل (نموذج الهجرة)',
-          'الأربعون النووية': 'الحديث 14: لا يحل دم امرئ مسلم...',
-          'أخلاقي': 'اختيار الصحبة الصالحة',
-          'مهاراتي': 'مهارة حفظ الأسرار والأمن الشخصي'
-        }
+        lessons: [
+          { id: 'w20-1', track: 'أخلاقي', lessonNum: '37', title: 'الشهامة' },
+          { id: 'w20-2', track: 'مهاراتي', lessonNum: '38', title: 'المسؤولية 02' }
+        ]
       },
       {
         weekNum: 21,
         title: 'الأسبوع الحادي والعشرون',
-        dates: '7 - 13 نوفمبر',
-        isInteractive: false,
-        tag: 'قادم',
-        subjects: {
-          'أعرف ديني': 'محبة النبي ﷺ وتعظيم سنته',
-          'حياة النبي ﷺ': 'في غار ثور وقصة سراقة بن مالك وأم معبد',
-          'بناء تربوي': 'اليقين بمعية الله وحفظه لأوليائه',
-          'الأربعون النووية': 'الحديث 15: من كان يؤمن بالله واليوم الآخر فليقل خيراً',
-          'أخلاقي': 'إكرام الضيف وحسن الجوار',
-          'مهاراتي': 'مهارة الملاحظة وسرعة البديهة'
-        }
+        dates: '7 نوفمبر - 13 نوفمبر',
+        lessons: [
+          { id: 'w21-1', track: 'أخلاقي', lessonNum: '39', title: 'الشجاعة' },
+          { id: 'w21-2', track: 'مهاراتي', lessonNum: '40', title: 'المسؤولية 03' }
+        ]
       },
       {
         weekNum: 22,
         title: 'الأسبوع الثاني والعشرون',
-        dates: '14 - 20 نوفمبر',
-        isInteractive: false,
-        tag: 'قادم',
-        subjects: {
-          'أعرف ديني': 'حقوق الصحابة وآل البيت رضي الله عنهم',
-          'حياة النبي ﷺ': 'وصول النبي ﷺ إلى قباء والمدينة وفرحة الأنصار',
-          'بناء تربوي': 'الانتماء للمجتمع المسلم والمشاركة الإيجابية',
-          'الأربعون النووية': 'الحديث 16: لا تغضب',
-          'أخلاقي': 'ضبط النفس وإدارة الغضب',
-          'مهاراتي': 'مهارة الذكاء العاطفي وفهم المشاعر'
-        }
+        dates: '14 نوفمبر - 20 نوفمبر',
+        lessons: [
+          { id: 'w22-1', track: 'أخلاقي', lessonNum: '41', title: 'القناعة' },
+          { id: 'w22-2', track: 'مهاراتي', lessonNum: '42', title: 'المسؤولية 04' }
+        ]
       },
       {
         weekNum: 23,
         title: 'الأسبوع الثالث والعشرون',
-        dates: '21 - 27 نوفمبر',
-        isInteractive: false,
-        tag: 'قادم',
-        subjects: {
-          'أعرف ديني': 'مكانه المسجد في الإسلام وآدابه',
-          'حياة النبي ﷺ': 'بناء المسجد النبوي والمؤاخاة بين المهاجرين والأنصار',
-          'بناء تربوي': 'التعاون والبناء المشترك',
-          'الأربعون النووية': 'الحديث 17: إن الله كتب الإحسان على كل شيء',
-          'أخلاقي': 'الرفق والرحمة بالكائنات',
-          'مهاراتي': 'مهارة الإتقان والجودة في العمل'
-        }
+        dates: '21 نوفمبر - 27 نوفمبر',
+        lessons: [
+          { id: 'w23-1', track: 'مهاراتي', lessonNum: '43', title: 'مقاومة التفاهة: الألعاب الإلكترونية (1)' },
+          { id: 'w23-2', track: 'مهاراتي', lessonNum: '44', title: 'مقاومة التفاهة: الألعاب الإلكترونية (2)' }
+        ]
       },
       {
         weekNum: 24,
         title: 'الأسبوع الرابع والعشرون',
         dates: '28 نوفمبر - 4 ديسمبر',
-        isInteractive: false,
-        tag: 'قادم',
-        subjects: {
-          'أعرف ديني': 'الوسطية والاعتدال في الإسلام',
-          'حياة النبي ﷺ': 'وثيقة المدينة وتنظيم العلاقة مع غير المسلمين',
-          'بناء تربوي': 'احترام النظام والقوانين والعهود',
-          'الأربعون النووية': 'الحديث 18: اتق الله حيثما كنت',
-          'أخلاقي': 'مراقبة الله في السر والعلن',
-          'مهاراتي': 'مهارة الحوار واحترام الرأي الآخر'
-        }
+        lessons: [
+          { id: 'w24-1', track: 'مهاراتي', lessonNum: '45', title: 'مقاومة التفاهة: الألعاب الإلكترونية (3)' },
+          { id: 'w24-2', track: 'مهاراتي', lessonNum: '46', title: 'مقاومة التفاهة: الألعاب الإلكترونية (4)' }
+        ]
       },
       {
         weekNum: 25,
         title: 'الأسبوع الخامس والعشرون',
-        dates: '5 - 11 ديسمبر',
-        isInteractive: false,
-        tag: 'مراجعة عامة',
-        subjects: {
-          'أعرف ديني': 'مراجعة شاملة لمقرر أعرف ديني',
-          'حياة النبي ﷺ': 'مراجعة شاملة لأحداث السيرة النبوية',
-          'بناء تربوي': 'مراجعة القيم التربوية المكتسبة',
-          'الأربعون النووية': 'مراجعة وتثبيت الأحاديث النبوية',
-          'أخلاقي': 'تطبيقات عملية للأخلاق الإسلامية',
-          'مهاراتي': 'عرض المشاريع المهارية لليافعين'
-        }
-      },
-      {
-        weekNum: 26,
-        title: 'الأسبوع السادس والعشرون',
-        dates: '12 - 18 ديسمبر',
-        isInteractive: false,
-        tag: 'الاختبارات النهائية',
-        subjects: {
-          'أعرف ديني': 'الاختبار التحريري والشفهي النهائي',
-          'حياة النبي ﷺ': 'الاختبار النهائي في السيرة النبوية',
-          'بناء تربوي': 'تقييم السلوك والمواظبة',
-          'الأربعون النووية': 'الاختبار النهائي في حفظ وفهم الأحاديث',
-          'أخلاقي': 'تقييم التطبيق السلوكي',
-          'مهاراتي': 'تقييم الملف المهاري'
-        }
-      },
-      {
-        weekNum: 27,
-        title: 'الأسبوع السابع والعشرون',
-        dates: '19 - 25 ديسمبر',
-        isInteractive: false,
-        tag: 'الحفل الختامي',
-        subjects: {
-          'أعرف ديني': 'تكريم المتميزين في العلوم الشرعية',
-          'حياة النبي ﷺ': 'مسابقة السيرة النبوية الكبرى',
-          'بناء تربوي': 'الحفل الختامي وتوزيع الشهادات',
-          'الأربعون النووية': 'تكريم حفاظ الأربعين النووية',
-          'أخلاقي': 'وسام الخلق الحسن',
-          'مهاراتي': 'معرض إنجازات اليافعين (ثم تبدأ الإجازة 26 ديسمبر)'
-        }
+        dates: '5 ديسمبر - 11 ديسمبر',
+        lessons: [
+          { id: 'w25-1', track: 'مهاراتي', lessonNum: '47', title: 'كيفية اختيار الأصدقاء (1)' },
+          { id: 'w25-2', track: 'مهاراتي', lessonNum: '48', title: 'اتخاذ القرار' }
+        ]
       }
     ];
 
-    // =========================================================================
-    // 3. أسئلة الاختبار التفاعلي لدروس الأسبوع العاشر
-    // =========================================================================
-    const week10Quiz = [
-      {
-        question: '1. من هم أولو العزم من الرسل عليهم الصلاة والسلام؟',
-        options: [
-          'آدم، إدريس، هود، صالح، شعيب',
-          'نوح، إبراهيم، موسى، عيسى، محمد',
-          'يوسف، داود، سليمان، أيوب، يونس',
-          'إسماعيل، إسحاق، يعقوب، لوط، زكريا'
-        ],
-        correct: 1,
-        explanation: 'أولو العزم من الرسل خمسة وهم: نوح، إبراهيم، موسى، عيسى، ومحمد عليهم الصلاة والسلام.'
-      },
-      {
-        question: '2. ما الفرق الدقيق بين اسم الله (الغفور) واسم الله (العفوّ)؟',
-        options: [
-          'لا يوجد فرق بينهما في المعنى أبداً',
-          'الغفور خاص بالصغائر والعفوّ خاص بالكبائر',
-          'المغفرة هي ستر الذنب، أما العفو فهو محو الذنب وإزالته تماماً كأن لم يكن',
-          'العفوّ للأنبياء فقط والغفور لبقية الناس'
-        ],
-        correct: 2,
-        explanation: 'المغفرة مأخوذة من الستر والوقاية، بينما العفو هو المحو والإزالة التامة لأثر الذنب من الصحيفة.'
-      },
-      {
-        question: '3. ما السورة القرآنية التي سمعها عمر بن الخطاب في بيت أخته فكانت سبباً في إسلامه؟',
-        options: [
-          'سورة طه',
-          'سورة يس',
-          'سورة الكهف',
-          'سورة الرحمن'
-        ],
-        correct: 0,
-        explanation: 'سمع عمر رضي الله عنه خباب بن الأرت يقرأ أوائل سورة (طه) في بيت أخته فاطمة بنت الخطاب وزوجها سعيد بن زيد.'
-      },
-      {
-        question: '4. ما معنى قوله ﷺ في الحديث الخامس: «مَنْ أَحْدَثَ فِي أَمْرِنَا هَذَا مَا لَيْسَ مِنْهُ فَهُوَ رَدٌّ»؟',
-        options: [
-          'من اخترع جهازاً حديثاً في الدنيا فهو مرفوض',
-          'من أدخل في دين الإسلام عبادة لم يأمر بها الله ورسوله فعمله مردود غير مقبول',
-          'من سافر إلى بلد جديد فعليه العودة فوراً',
-          'من نسي ركناً في الصلاة أعادها'
-        ],
-        correct: 1,
-        explanation: 'المقصود بـ (أمرنا هذا) هو دين الإسلام وشريعته، فمن ابتدع فيه عبادة بغير دليل فعمله مردود عليه.'
-      },
-      {
-        question: '5. أي العبارات التالية تعبر عن المعنى الصحيح للتوكل على الله؟',
-        options: [
-          'عدم المذاكرة للاختبار والاعتماد على الدعاء فقط',
-          'المذاكرة والاجتهاد بجد مع اعتماد القلب على الله وتفويض النتيجة إليه',
-          'الاعتماد على الذكاء الشخصي دون الحاجة للدعاء',
-          'ترك العمل وانتظار الرزق في البيت'
-        ],
-        correct: 1,
-        explanation: 'التوكل الحقيقي يجمع بين الأخذ بالأسباب (المذاكرة والعمل) وصدق اعتماد القلب على الله.'
-      },
-      {
-        question: '6. قال رسول الله ﷺ: «تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ .........»:',
-        options: [
-          'مروءة',
-          'أمانة',
-          'صَدَقَةٌ',
-          'شجاعة'
-        ],
-        correct: 2,
-        explanation: 'الابتسامة في وجه أخيك المسلم صدقة تؤجر عليها وتنشر المودة والتفاؤل.'
+    let selectedWeekNum = 10;
+    let completedIds = JSON.parse(localStorage.getItem('makeen_minimal_done') || '[]');
+
+    function toggleLessonDone(lessonId) {
+      if (completedIds.includes(lessonId)) {
+        completedIds = completedIds.filter(id => id !== lessonId);
+      } else {
+        completedIds.push(lessonId);
       }
-    ];
-
-    // =========================================================================
-    // 4. إدارة الحالة (State Management) والتخزين المحلي
-    // =========================================================================
-    let selectedWeek = 10;
-    let completedLessons = JSON.parse(localStorage.getItem('riwaq_makeen_w10_completed') || '[]');
-    let currentModalLessonId = null;
-    let userAnswers = {};
-    let quizSubmitted = false;
-
-    function saveProgress() {
-      localStorage.setItem('riwaq_makeen_w10_completed', JSON.stringify(completedLessons));
-      updateHeaderStats();
+      localStorage.setItem('makeen_minimal_done', JSON.stringify(completedIds));
+      renderAll();
     }
 
-    function updateHeaderStats() {
-      const totalLessons = week10Lessons.length;
-      const doneCount = completedLessons.length;
-      const percent = Math.round((doneCount / totalLessons) * 100);
-      const points = doneCount * 20 + (quizSubmitted ? calculateQuizScore() * 10 : 0);
-
-      document.getElementById('progress-percent').textContent = `${percent}%`;
-      document.getElementById('progress-bar').style.width = `${percent}%`;
-      document.getElementById('points-badge').textContent = points;
-
-      let rank = 'مبتدئ طموح';
-      if (points >= 180) rank = 'يافع مكين متفوق 🌟';
-      else if (points >= 100) rank = 'فارس المعرفة 🏅';
-      else if (points >= 40) rank = 'منطلق بقوة 🚀';
-      document.getElementById('rank-label').textContent = rank;
+    function selectWeek(weekNum) {
+      selectedWeekNum = weekNum;
+      renderAll();
     }
 
-    function showToast(msg) {
-      const toastBox = document.getElementById('toast-box');
-      const toastMsg = document.getElementById('toast-message');
-      toastMsg.textContent = msg;
-      toastBox.classList.remove('hidden');
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => {
-        toastBox.classList.add('hidden');
-      }, 3200);
-    }
-
-    // =========================================================================
-    // 5. بناء القائمة الجانبية للأسابيع
-    // =========================================================================
-    function renderWeeksSidebar() {
-      const listEl = document.getElementById('weeks-list');
-      listEl.innerHTML = calendarWeeks.map(w => {
-        const isSelected = w.weekNum === selectedWeek;
-        const isW10 = w.weekNum === 10;
-
-        let badgeHtml = '';
-        if (isW10) {
-          badgeHtml = `<span class="text-[10px] px-2 py-0.5 rounded-full font-extrabold ${isSelected ? 'bg-amber-400 text-makeen-navy' : 'bg-teal-100 text-teal-800'}">تفاعلي ★</span>`;
-        } else if (w.tag.includes('اختبار') || w.tag.includes('الاختبار')) {
-          badgeHtml = `<span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-rose-100 text-rose-700">اختبارات</span>`;
-        } else if (w.tag.includes('ختامي')) {
-          badgeHtml = `<span class="text-[10px] px-2 py-0.5 rounded-full font-bold bg-amber-100 text-amber-800">ختامي</span>`;
-        }
-
+    function renderWeeksList() {
+      const container = document.getElementById('weeks-list');
+      container.innerHTML = curriculumWeeks.map(w => {
+        const active = w.weekNum === selectedWeekNum;
         return `
           <button onclick="selectWeek(${w.weekNum})"
-            class="w-full text-right p-3 rounded-2xl transition flex items-center justify-between gap-2 border ${
-              isSelected
-                ? 'bg-makeen-navy text-white border-makeen-navy shadow-md'
-                : 'bg-slate-50/70 hover:bg-teal-50/70 text-slate-700 border-transparent hover:border-teal-200'
+            class="w-full text-right px-3.5 py-2.5 rounded-2xl transition flex items-center justify-between border ${
+              active
+                ? 'bg-makeen-navy text-white border-makeen-navy shadow-sm'
+                : 'bg-slate-50 hover:bg-teal-50/70 text-slate-700 border-slate-200/70'
             }">
             <div>
-              <div class="font-bold text-sm flex items-center gap-1.5">
-                <span>${w.title}</span>
-              </div>
-              <span class="text-[11px] ${isSelected ? 'text-sky-200' : 'text-slate-400'}">${w.dates}</span>
+              <div class="text-sm font-extrabold">${w.title}</div>
+              <div class="text-[11px] ${active ? 'text-sky-200' : 'text-slate-400'}">${w.dates}</div>
             </div>
-            ${badgeHtml}
+            <span class="text-xs font-bold px-2 py-0.5 rounded-lg ${
+              active ? 'bg-amber-400 text-makeen-navy' : 'bg-white text-makeen-blue border border-slate-200'
+            }">${w.lessons.length} دروس</span>
           </button>
         `;
       }).join('');
     }
 
-    function selectWeek(weekNum) {
-      selectedWeek = weekNum;
-      renderWeeksSidebar();
-      renderMainArea();
-      if (window.innerWidth < 1024) {
-        document.getElementById('main-content-area').scrollIntoView({ behavior: 'smooth' });
-      }
-    }
+    function renderMainContent() {
+      const week = curriculumWeeks.find(w => w.weekNum === selectedWeekNum) || curriculumWeeks[0];
+      const main = document.getElementById('main-content-area');
 
-    // =========================================================================
-    // 6. عرض المحتوى الرئيسي (الأسبوع العاشر التفاعلي أو جدول بقية الأسابيع)
-    // =========================================================================
-    function renderMainArea() {
-      const container = document.getElementById('main-content-area');
-      const weekData = calendarWeeks.find(w => w.weekNum === selectedWeek);
-
-      if (selectedWeek === 10) {
-        renderWeek10Interactive(container, weekData);
-      } else {
-        renderCalendarWeekView(container, weekData);
-      }
-      lucide.createIcons();
-    }
-
-    function renderWeek10Interactive(container, weekData) {
-      const cardsHtml = week10Lessons.map(lesson => {
-        const isDone = completedLessons.includes(lesson.id);
-        return `
-          <div class="lesson-card bg-white rounded-3xl border ${isDone ? 'border-teal-400 ring-2 ring-teal-100' : lesson.borderColor} p-5 flex flex-col justify-between shadow-sm">
+      main.innerHTML = `
+        <section class="bg-gradient-to-l from-makeen-navy to-makeen-blue text-white rounded-3xl p-6 shadow-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <!-- رأس البطاقة -->
-              <div class="flex items-start justify-between gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full text-xs font-extrabold ${lesson.badgeColor}">
-                  ${lesson.subject}
-                </span>
-                <button onclick="toggleLessonComplete('${lesson.id}')" title="تحديد كمكتمل"
-                  class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold transition ${
-                    isDone
-                      ? 'bg-teal-600 text-white shadow-sm'
-                      : 'bg-slate-100 hover:bg-teal-50 text-slate-500 hover:text-teal-700'
-                  }">
-                  <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
-                  <span>${isDone ? 'مكتمل' : 'إتمام'}</span>
-                </button>
-              </div>
-
-              <!-- عنوان الدرس -->
-              <h3 class="text-lg font-extrabold text-makeen-navy mb-2 leading-snug">
-                ${lesson.title}
-              </h3>
-
-              <!-- الملخص -->
-              <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                ${lesson.summary}
-              </p>
-
-              <!-- أهم النقاط -->
-              <div class="bg-slate-50 rounded-2xl p-3.5 mb-4 space-y-1.5 border border-slate-100">
-                <p class="text-xs font-extrabold text-makeen-blue flex items-center gap-1.5">
-                  <i data-lucide="list-checks" class="w-4 h-4 text-makeen-teal"></i>
-                  أبرز محاور الدرس:
-                </p>
-                <ul class="text-xs text-slate-700 space-y-1.5 pr-1">
-                  ${lesson.keyPoints.slice(0, 3).map(pt => `<li class="flex items-start gap-1.5"><span class="text-makeen-teal font-bold">•</span><span>${pt}</span></li>`).join('')}
-                </ul>
-              </div>
-
-              <!-- للحفظ أو الدليل -->
-              <div class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200/70 mb-4">
-                <p class="text-[11px] font-extrabold text-amber-800 mb-0.5 flex items-center gap-1">
-                  <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
-                  نقطة الحفظ والاستشهاد:
-                </p>
-                <p class="text-xs text-amber-950 font-semibold leading-relaxed">${lesson.memorize}</p>
-              </div>
+              <span class="inline-block text-xs font-bold bg-white/15 px-3 py-1 rounded-full text-amber-300 mb-2">
+                ${week.dates}
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold">${week.title}</h2>
             </div>
-
-            <!-- زر فتح الشرح التفصيلي -->
-            <button onclick="openLessonModal('${lesson.id}')"
-              class="w-full py-2.5 px-4 rounded-2xl bg-makeen-navy hover:bg-makeen-blue text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm">
-              <i data-lucide="book-open" class="w-4 h-4 text-amber-300"></i>
-              <span>اقرأ الشرح الكامل والقيم المستفادة</span>
-            </button>
+            <span class="text-xs sm:text-sm font-bold bg-teal-500/30 border border-teal-300/40 px-3.5 py-1.5 rounded-2xl">
+              الأسبوع + عنوان الدرس فقط
+            </span>
           </div>
-        `;
-      }).join('');
+        </section>
 
-      container.innerHTML = `
-        <!-- بطاقة الترحيب بالأسبوع العاشر -->
-        <div class="bg-gradient-to-l from-makeen-navy via-makeen-blue to-makeen-teal rounded-3xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
-          <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div class="space-y-2 max-w-2xl">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold">
-                <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
-                <span>${weekData.title} • ${weekData.dates}</span>
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${week.lessons.map(item => {
+            const isDone = completedIds.includes(item.id);
+            return `
+              <div class="lesson-card bg-white rounded-3xl p-5 border ${isDone ? 'border-teal-400 bg-teal-50/20' : 'border-slate-200/90'} shadow-sm flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-bold text-makeen-teal bg-teal-50 px-2.5 py-1 rounded-xl">
+                      ${week.title} • درس (${item.lessonNum})
+                    </span>
+                    <span class="text-xs font-semibold text-slate-400">${item.track}</span>
+                  </div>
+                  <h3 class="text-lg sm:text-xl font-extrabold text-makeen-navy leading-snug">
+                    ${week.title}: ${item.title}
+                  </h3>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                  <span class="text-xs text-slate-400">بدون شرح مراجعة</span>
+                  <button onclick="toggleLessonDone('${item.id}')"
+                    class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+                      isDone
+                        ? 'bg-teal-600 text-white'
+                        : 'bg-slate-100 hover:bg-teal-100 text-slate-700'
+                    }">
+                    <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
+                    <span>${isDone ? 'مكتمل' : 'تحديد كمكتمل'}</span>
+                  </button>
+                </div>
               </div>
-              <h2 class="text-2xl sm:text-3xl font-black">أهلاً بك يا بطل في الأسبوع العاشر!</h2>
-              <p class="text-sm sm:text-base text-sky-100 leading-relaxed">
-                استكشف دروسك السبعة لهذا الأسبوع في العقيدة والسيرة والحديث والأخلاق والمهارات، اجمع نقاط الإنجاز، واختبر معلوماتك في نهاية الصفحة.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-2 shrink-0">
-              <a href="#quiz-section" class="px-5 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-makeen-navy font-extrabold text-sm shadow-lg transition flex items-center gap-2">
-                <i data-lucide="award" class="w-5 h-5"></i>
-                <span>اختبر معلوماتك الآن</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- شريط تصفية المواد -->
-        <div class="flex items-center justify-between flex-wrap gap-3">
-          <h3 class="text-lg sm:text-xl font-extrabold text-makeen-navy flex items-center gap-2">
-            <i data-lucide="layers" class="w-5 h-5 text-makeen-teal"></i>
-            <span>دروس الأسبوع العاشر (7 دروس تفاعلية)</span>
-          </h3>
-          <span class="text-xs text-slate-500 font-semibold">اضغط على أي درس لقراءة تفاصيله وإتمامه</span>
-        </div>
-
-        <!-- شبكة بطاقات الدروس -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          ${cardsHtml}
-        </div>
-
-        <!-- قسم الاختبار التفاعلي -->
-        <section id="quiz-section" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center">
-                <i data-lucide="help-circle" class="w-7 h-7"></i>
-              </div>
-              <div>
-                <h3 class="text-xl font-extrabold text-makeen-navy">تحدي الأسبوع العاشر (اختبر معلوماتك)</h3>
-                <p class="text-xs sm:text-sm text-slate-500">أجب عن الأسئلة الستة التالية واحصل على نقاط إضافية فورية!</p>
-              </div>
-            </div>
-            ${quizSubmitted ? `
-              <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition">
-                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                <span>إعادة الاختبار</span>
-              </button>
-            ` : ''}
-          </div>
-
-          <div id="quiz-questions-container" class="space-y-6">
-            ${renderQuizQuestionsHtml()}
-          </div>
-
-          <div id="quiz-footer" class="pt-2">
-            ${renderQuizFooterHtml()}
-          </div>
+            `;
+          }).join('')}
         </section>
       `;
     }
 
-    function renderCalendarWeekView(container, weekData) {
-      const subjectIcons = {
-        'أعرف ديني': { icon: 'sparkles', color: 'bg-teal-100 text-teal-700' },
-        'حياة النبي ﷺ': { icon: 'shield-check', color: 'bg-blue-100 text-blue-700' },
-        'بناء تربوي': { icon: 'anchor', color: 'bg-cyan-100 text-cyan-700' },
-        'الأربعون النووية': { icon: 'book-open-check', color: 'bg-amber-100 text-amber-700' },
-        'أخلاقي': { icon: 'smile', color: 'bg-orange-100 text-orange-700' },
-        'مهاراتي': { icon: 'rocket', color: 'bg-indigo-100 text-indigo-700' }
-      };
-
-      const subjectsCards = Object.entries(weekData.subjects).map(([subj, topic]) => {
-        const meta = subjectIcons[subj] || { icon: 'book', color: 'bg-slate-100 text-slate-700' };
-        return `
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex items-start gap-4">
-            <div class="w-11 h-11 rounded-2xl ${meta.color} flex items-center justify-center shrink-0">
-              <i data-lucide="${meta.icon}" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <span class="text-xs font-extrabold text-slate-400 block mb-0.5">${subj}</span>
-              <h4 class="text-base font-bold text-makeen-navy leading-snug">${topic}</h4>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      container.innerHTML = `
-        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6 animate-fade-in">
-          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-5">
-            <div>
-              <div class="flex items-center gap-2 mb-1">
-                <span class="px-3 py-1 rounded-full bg-makeen-navy text-white text-xs font-bold">${weekData.dates}</span>
-                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">${weekData.tag}</span>
-              </div>
-              <h2 class="text-2xl sm:text-3xl font-black text-makeen-navy mt-2">خطة ${weekData.title}</h2>
-              <p class="text-sm text-slate-500 mt-1">جدول الدروس والموضوعات المقررة حسب التقويم الدراسي لمرحلة يافع.</p>
-            </div>
-            <button onclick="selectWeek(10)" class="px-4 py-2.5 rounded-2xl bg-makeen-teal hover:bg-teal-700 text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-sm">
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              <span>العودة لدروس الأسبوع العاشر التفاعلية</span>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            ${subjectsCards}
-          </div>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // 7. منطق النافذة المنبثقة (Modal) وإتمام الدروس
-    // =========================================================================
-    function openLessonModal(lessonId) {
-      const lesson = week10Lessons.find(l => l.id === lessonId);
-      if (!lesson) return;
-      currentModalLessonId = lessonId;
-
-      document.getElementById('modal-subject-tag').textContent = lesson.subject;
-      document.getElementById('modal-title').textContent = lesson.title;
-
-      const bodyEl = document.getElementById('modal-body');
-      bodyEl.innerHTML = `
-        <p class="text-base font-semibold text-slate-700 leading-relaxed">${lesson.summary}</p>
-        ${lesson.detailedContent}
-        <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200 flex items-start gap-3">
-          <i data-lucide="gem" class="w-5 h-5 text-teal-700 shrink-0 mt-0.5"></i>
-          <div>
-            <h4 class="font-extrabold text-teal-900 text-sm">القيم والسلوكيات المستفادة:</h4>
-            <p class="text-sm text-teal-800 mt-0.5">${lesson.values}</p>
-          </div>
-        </div>
-        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
-          <h4 class="font-extrabold text-amber-900 text-sm mb-1">للحفظ والاستشهاد:</h4>
-          <p class="text-sm font-bold text-amber-950">${lesson.memorize}</p>
-        </div>
-      `;
-
-      updateModalCompleteButton();
-      document.getElementById('lesson-modal').classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    function closeLessonModal() {
-      document.getElementById('lesson-modal').classList.add('hidden');
-      currentModalLessonId = null;
-    }
-
-    function updateModalCompleteButton() {
-      if (!currentModalLessonId) return;
-      const btn = document.getElementById('modal-complete-btn');
-      const isDone = completedLessons.includes(currentModalLessonId);
-      if (isDone) {
-        btn.className = 'flex items-center gap-2 px-5 py-2.5 rounded-2xl font-bold text-sm transition bg-teal-600 text-white shadow-sm';
-        btn.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5"></i><span>تم إتمام الدرس بنجاح ✓</span>`;
-      } else {
-        btn.className = 'flex items-center gap-2 px-5 py-2.5 rounded-2xl font-bold text-sm transition bg-amber-400 hover:bg-amber-300 text-makeen-navy shadow-sm';
-        btn.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5"></i><span>إتمام هذا الدرس (+20 نقطة)</span>`;
-      }
-      lucide.createIcons();
-    }
-
-    function toggleLessonComplete(lessonId) {
-      const idx = completedLessons.indexOf(lessonId);
-      if (idx === -1) {
-        completedLessons.push(lessonId);
-        showToast('أحسنت يا بطل! حصلت على +20 نقطة لإتمام الدرس 🌟');
-      } else {
-        completedLessons.splice(idx, 1);
-        showToast('تم إلغاء تحديد الدرس كمكتمل.');
-      }
-      saveProgress();
-      renderMainArea();
-    }
-
-    function toggleLessonFromModal() {
-      if (!currentModalLessonId) return;
-      toggleLessonComplete(currentModalLessonId);
-      updateModalCompleteButton();
-    }
-
-    // =========================================================================
-    // 8. منطق الاختبار التفاعلي (Quiz Logic)
-    // =========================================================================
-    function renderQuizQuestionsHtml() {
-      return week10Quiz.map((q, qIdx) => {
-        const chosen = userAnswers[qIdx];
-        const optionsHtml = q.options.map((opt, optIdx) => {
-          let btnStyle = 'bg-slate-50 hover:bg-sky-50 border-slate-200 text-slate-700';
-          let iconHtml = `<span class="w-6 h-6 rounded-full border border-slate-300 flex items-center justify-center text-xs font-bold shrink-0">${['أ', 'ب', 'ج', 'د'][optIdx]}</span>`;
-
-          if (!quizSubmitted && chosen === optIdx) {
-            btnStyle = 'bg-sky-100 border-makeen-blue text-makeen-navy ring-2 ring-makeen-blue/20 font-bold';
-            iconHtml = `<span class="w-6 h-6 rounded-full bg-makeen-blue text-white flex items-center justify-center text-xs font-bold shrink-0">${['أ', 'ب', 'ج', 'د'][optIdx]}</span>`;
-          } else if (quizSubmitted) {
-            if (optIdx === q.correct) {
-              btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900 font-bold';
-              iconHtml = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>`;
-            } else if (chosen === optIdx && chosen !== q.correct) {
-              btnStyle = 'bg-rose-50 border-rose-400 text-rose-900';
-              iconHtml = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>`;
-            } else {
-              btnStyle = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
-            }
-          }
-
-          return `
-            <button type="button" ${quizSubmitted ? 'disabled' : ''} onclick="selectQuizOption(${qIdx}, ${optIdx})"
-              class="w-full text-right p-3.5 rounded-2xl border transition flex items-center gap-3 text-sm ${btnStyle}">
-              ${iconHtml}
-              <span>${opt}</span>
-            </button>
-          `;
-        }).join('');
-
-        const explanationHtml = quizSubmitted ? `
-          <div class="mt-2.5 p-3 rounded-xl text-xs leading-relaxed ${chosen === q.correct ? 'bg-emerald-50/80 text-emerald-800 border border-emerald-200' : 'bg-amber-50 text-amber-900 border border-amber-200'}">
-            <strong>التوضيح:</strong> ${q.explanation}
-          </div>
-        ` : '';
-
-        return `
-          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/50 border border-slate-200/80 space-y-3">
-            <h4 class="font-extrabold text-makeen-navy text-sm sm:text-base">${q.question}</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${optionsHtml}
-            </div>
-            ${explanationHtml}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderQuizFooterHtml() {
-      if (!quizSubmitted) {
-        return `
-          <button onclick="submitQuiz()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-l from-makeen-navy to-makeen-teal hover:opacity-95 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2">
-            <i data-lucide="send" class="w-4 h-4"></i>
-            <span>إرسال الإجابات وعرض النتيجة</span>
-          </button>
-        `;
-      } else {
-        const score = calculateQuizScore();
-        const total = week10Quiz.length;
-        const earned = score * 10;
-        let message = 'بارك الله فيك! نتيجة رائعة تدل على فهمك المتميز لدروس الأسبوع العاشر.';
-        if (score < 4) message = 'محاولة جيدة يا بطل! راجع بطاقات الدروس في الأعلى ثم أعد الاختبار لتحقق الدرجة الكاملة.';
-
-        return `
-          <div class="p-5 rounded-2xl bg-gradient-to-l from-makeen-navy to-makeen-blue text-white flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-amber-400 text-makeen-navy flex flex-col items-center justify-center font-black shrink-0">
-                <span class="text-lg leading-none">${score}/${total}</span>
-                <span class="text-[10px]">النتيجة</span>
-              </div>
-              <div>
-                <h4 class="font-extrabold text-base sm:text-lg text-amber-300">حصلت على +${earned} نقطة في الاختبار!</h4>
-                <p class="text-xs sm:text-sm text-sky-100 mt-0.5">${message}</p>
-              </div>
-            </div>
-            <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-white text-makeen-navy hover:bg-amber-300 font-extrabold text-xs transition shrink-0">
-              إعادة المحاولة
-            </button>
-          </div>
-        `;
+    function renderAll() {
+      document.getElementById('completed-count').textContent = completedIds.length;
+      renderWeeksList();
+      renderMainContent();
+      if (window.lucide) {
+        lucide.createIcons();
       }
     }
 
-    function selectQuizOption(qIdx, optIdx) {
-      if (quizSubmitted) return;
-      userAnswers[qIdx] = optIdx;
-      document.getElementById('quiz-questions-container').innerHTML = renderQuizQuestionsHtml();
-      lucide.createIcons();
-    }
-
-    function calculateQuizScore() {
-      let score = 0;
-      week10Quiz.forEach((q, idx) => {
-        if (userAnswers[idx] === q.correct) score++;
-      });
-      return score;
-    }
-
-    function submitQuiz() {
-      if (Object.keys(userAnswers).length < week10Quiz.length) {
-        showToast('يرجى الإجابة على جميع الأسئلة الستة قبل إرسال النتيجة!');
-        return;
-      }
-      quizSubmitted = true;
-      updateHeaderStats();
-      document.getElementById('quiz-questions-container').innerHTML = renderQuizQuestionsHtml();
-      document.getElementById('quiz-footer').innerHTML = renderQuizFooterHtml();
-      lucide.createIcons();
-      showToast(`تم تصحيح الاختبار! نتيجتك: ${calculateQuizScore()} من ${week10Quiz.length} 🎉`);
-    }
-
-    function resetQuiz() {
-      userAnswers = {};
-      quizSubmitted = false;
-      updateHeaderStats();
-      document.getElementById('quiz-questions-container').innerHTML = renderQuizQuestionsHtml();
-      document.getElementById('quiz-footer').innerHTML = renderQuizFooterHtml();
-      lucide.createIcons();
-    }
-
-    // إغلاق النافذة عند الضغط خارجها
-    document.getElementById('lesson-modal').addEventListener('click', function(e) {
-      if (e.target === this) closeLessonModal();
-    });
-
-    // =========================================================================
-    // 9. التهيئة الأولية عند تحميل الصفحة
-    // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      renderWeeksSidebar();
-      renderMainArea();
-      updateHeaderStats();
-      lucide.createIcons();
-    });
+    renderAll();
   </script>
 </body>
 </html>
