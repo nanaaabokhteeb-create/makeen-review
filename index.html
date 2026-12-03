@@ -430,6 +430,7 @@
     let completedIds = JSON.parse(localStorage.getItem('makeen_minimal_done') || '[]');
     let quizIndex = 0;
     let selectedAnswer = null;
+    let finishedCurrentWeekQuiz = false;
 
     function toggleLessonDone(lessonId) {
       if (completedIds.includes(lessonId)) {
@@ -445,6 +446,7 @@
       selectedWeekNum = weekNum;
       quizIndex = 0;
       selectedAnswer = null;
+      finishedCurrentWeekQuiz = false;
       renderAll();
     }
 
@@ -454,11 +456,26 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    function nextQuiz(total) {
-      quizIndex = (quizIndex + 1) % total;
-      selectedAnswer = null;
-      renderMainContent();
-      if (window.lucide) lucide.createIcons();
+    function advanceQuizOrNextWeek(total) {
+      if (quizIndex + 1 < total) {
+        quizIndex += 1;
+        selectedAnswer = null;
+        renderMainContent();
+        if (window.lucide) lucide.createIcons();
+      } else {
+        finishedCurrentWeekQuiz = true;
+        renderMainContent();
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    function goToNextWeek() {
+      const currentIdx = curriculumWeeks.findIndex(w => w.weekNum === selectedWeekNum);
+      if (currentIdx !== -1 && currentIdx + 1 < curriculumWeeks.length) {
+        const nextWeek = curriculumWeeks[currentIdx + 1];
+        selectWeek(nextWeek.weekNum);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     function renderWeeksList() {
@@ -485,9 +502,11 @@
     }
 
     function renderMainContent() {
-      const week = curriculumWeeks.find(w => w.weekNum === selectedWeekNum) || curriculumWeeks[0];
+      const currentIdx = curriculumWeeks.findIndex(w => w.weekNum === selectedWeekNum);
+      const week = currentIdx !== -1 ? curriculumWeeks[currentIdx] : curriculumWeeks[0];
+      const nextWeek = currentIdx !== -1 && currentIdx + 1 < curriculumWeeks.length ? curriculumWeeks[currentIdx + 1] : null;
       const main = document.getElementById('main-content-area');
-      const currentQ = week.quiz[quizIndex % week.quiz.length];
+      const currentQ = week.quiz[Math.min(quizIndex, week.quiz.length - 1)];
 
       main.innerHTML = `
         <section class="bg-gradient-to-l from-makeen-navy to-makeen-blue text-white rounded-3xl p-6 shadow-md">
@@ -544,45 +563,60 @@
               <i data-lucide="help-circle" class="w-5 h-5 text-amber-500"></i>
               <h3 class="font-extrabold text-makeen-navy text-base sm:text-lg">أسئلة مراجعة • ${week.title}</h3>
             </div>
-            <span class="text-xs font-bold text-slate-400">سؤال ${(quizIndex % week.quiz.length) + 1} من ${week.quiz.length}</span>
+            <span class="text-xs font-bold text-slate-400">سؤال ${Math.min(quizIndex + 1, week.quiz.length)} من ${week.quiz.length}</span>
           </div>
 
-          <p class="font-bold text-slate-800 text-sm sm:text-base">${currentQ.q}</p>
+          ${!finishedCurrentWeekQuiz ? `
+            <p class="font-bold text-slate-800 text-sm sm:text-base">${currentQ.q}</p>
 
-          <div class="space-y-2">
-            ${currentQ.options.map((opt, idx) => {
-              let btnStyle = 'bg-slate-50 hover:bg-teal-50 text-slate-700 border-slate-200';
-              if (selectedAnswer !== null) {
-                if (idx === currentQ.correct) {
-                  btnStyle = 'bg-teal-50 text-teal-900 border-teal-500 font-extrabold';
-                } else if (idx === selectedAnswer) {
-                  btnStyle = 'bg-rose-50 text-rose-800 border-rose-400';
+            <div class="space-y-2">
+              ${currentQ.options.map((opt, idx) => {
+                let btnStyle = 'bg-slate-50 hover:bg-teal-50 text-slate-700 border-slate-200';
+                if (selectedAnswer !== null) {
+                  if (idx === currentQ.correct) {
+                    btnStyle = 'bg-teal-50 text-teal-900 border-teal-500 font-extrabold';
+                  } else if (idx === selectedAnswer) {
+                    btnStyle = 'bg-rose-50 text-rose-800 border-rose-400';
+                  }
                 }
-              }
-              return `
-                <button onclick="answerQuiz(${idx})"
-                  class="w-full text-right px-4 py-2.5 rounded-2xl border text-xs sm:text-sm transition ${btnStyle}">
-                  ${opt}
-                </button>
-              `;
-            }).join('')}
-          </div>
-
-          ${selectedAnswer !== null ? `
-            <div class="p-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-3 ${
-              selectedAnswer === currentQ.correct
-                ? 'bg-teal-50 text-teal-800 border border-teal-200'
-                : 'bg-amber-50 text-amber-900 border border-amber-200'
-            }">
-              <span>${selectedAnswer === currentQ.correct ? 'أحسنت! إجابة صحيحة.' : 'ليست هذه الإجابة الصحيحة، جرّب مرة أخرى.'}</span>
-              ${week.quiz.length > 1 ? `
-                <button onclick="nextQuiz(${week.quiz.length})"
-                  class="px-3 py-1.5 rounded-xl bg-makeen-navy text-white text-xs font-bold shrink-0">
-                  السؤال التالي
-                </button>
-              ` : ''}
+                return `
+                  <button onclick="answerQuiz(${idx})"
+                    class="w-full text-right px-4 py-2.5 rounded-2xl border text-xs sm:text-sm transition ${btnStyle}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
             </div>
-          ` : ''}
+
+            ${selectedAnswer !== null ? `
+              <div class="p-3.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-between gap-3 ${
+                selectedAnswer === currentQ.correct
+                  ? 'bg-teal-50 text-teal-800 border border-teal-200'
+                  : 'bg-amber-50 text-amber-900 border border-amber-200'
+              }">
+                <span>${selectedAnswer === currentQ.correct ? 'أحسنت! إجابة صحيحة.' : 'ليست هذه الإجابة الصحيحة، جرّب مرة أخرى.'}</span>
+                <button onclick="advanceQuizOrNextWeek(${week.quiz.length})"
+                  class="px-3.5 py-1.5 rounded-xl bg-makeen-navy text-white text-xs font-bold shrink-0">
+                  ${quizIndex + 1 < week.quiz.length ? 'السؤال التالي' : 'إنهاء أسئلة الأسبوع'}
+                </button>
+              </div>
+            ` : ''}
+          ` : `
+            <div class="p-5 rounded-2xl bg-teal-50 border border-teal-200 text-center space-y-3">
+              <p class="font-extrabold text-teal-900 text-sm sm:text-base">
+                أنهيت أسئلة ${week.title} بنجاح!
+              </p>
+              ${nextWeek ? `
+                <button onclick="goToNextWeek()"
+                  class="px-5 py-2.5 rounded-2xl bg-makeen-navy hover:bg-makeen-blue text-white text-xs sm:text-sm font-extrabold transition inline-flex items-center gap-2">
+                  <span>الانتقال إلى ${nextWeek.title}</span>
+                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                </button>
+              ` : `
+                <p class="text-xs sm:text-sm font-bold text-teal-800">مبارك! أنهيت جميع الأسابيع حتى الأسبوع الخامس والعشرين.</p>
+              `}
+            </div>
+          `}
         </section>
       `;
     }
