@@ -87,12 +87,24 @@
           <span class="text-xs bg-teal-50 text-makeen-teal font-bold px-2.5 py-1 rounded-xl">10 - 25</span>
         </div>
 
+        <p class="text-xs text-slate-500 mb-3">
+          أتمّ دروس الأسبوع الحالي ليُفتح الأسبوع الذي يليه تلقائياً.
+        </p>
+
         <div id="weeks-list" class="space-y-1.5 max-h-[540px] overflow-y-auto pl-1"></div>
       </div>
     </aside>
 
     <!-- عرض الأسبوع وعناوين الدروس + أسئلة المراجعة -->
     <main class="lg:col-span-8 space-y-5" id="main-content-area"></main>
+  </div>
+
+  <!-- رسالة تنبيه عند محاولة فتح أسبوع مقفول -->
+  <div id="lock-notice" class="fixed bottom-5 left-5 z-50 hidden">
+    <div class="bg-makeen-navy text-white px-4 py-3 rounded-2xl shadow-xl border border-amber-300/40 text-xs sm:text-sm font-bold flex items-center gap-2">
+      <i data-lucide="lock" class="w-4 h-4 text-amber-300 shrink-0"></i>
+      <span id="lock-notice-text">أتمّ دروس الأسبوع السابق أولاً لفتح هذا الأسبوع.</span>
+    </div>
   </div>
 
   <footer class="bg-white border-t border-slate-200 py-4 mt-10">
@@ -426,24 +438,89 @@
       }
     ];
 
-    let selectedWeekNum = 10;
     let completedIds = JSON.parse(localStorage.getItem('makeen_minimal_done') || '[]');
+    let activeLessonIndex = 0;
     let quizIndex = 0;
     let selectedAnswer = null;
     let finishedCurrentWeekQuiz = false;
 
-    function toggleLessonDone(lessonId) {
-      if (completedIds.includes(lessonId)) {
-        completedIds = completedIds.filter(id => id !== lessonId);
-      } else {
-        completedIds.push(lessonId);
+    function isWeekCompleted(week) {
+      return week.lessons.every(l => completedIds.includes(l.id));
+    }
+
+    function isWeekUnlocked(weekIdx) {
+      if (weekIdx === 0) return true;
+      for (let i = 0; i < weekIdx; i++) {
+        if (!isWeekCompleted(curriculumWeeks[i])) return false;
       }
-      localStorage.setItem('makeen_minimal_done', JSON.stringify(completedIds));
+      return true;
+    }
+
+    function getCurrentUnlockedWeekNum() {
+      for (let i = 0; i < curriculumWeeks.length; i++) {
+        if (!isWeekCompleted(curriculumWeeks[i])) {
+          return curriculumWeeks[i].weekNum;
+        }
+      }
+      return curriculumWeeks[curriculumWeeks.length - 1].weekNum;
+    }
+
+    let selectedWeekNum = getCurrentUnlockedWeekNum();
+
+    function showLockNotice(msg) {
+      const box = document.getElementById('lock-notice');
+      const text = document.getElementById('lock-notice-text');
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+      clearTimeout(window.__lockTimer);
+      window.__lockTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2800);
+    }
+
+    function completeLessonAndAdvance(lessonId) {
+      const weekIdx = curriculumWeeks.findIndex(w => w.weekNum === selectedWeekNum);
+      const week = curriculumWeeks[weekIdx] || curriculumWeeks[0];
+
+      if (!completedIds.includes(lessonId)) {
+        completedIds.push(lessonId);
+        localStorage.setItem('makeen_minimal_done', JSON.stringify(completedIds));
+      }
+
+      const currentPos = week.lessons.findIndex(l => l.id === lessonId);
+      if (currentPos !== -1 && currentPos + 1 < week.lessons.length) {
+        activeLessonIndex = currentPos + 1;
+        quizIndex = 0;
+        selectedAnswer = null;
+        finishedCurrentWeekQuiz = false;
+      } else if (isWeekCompleted(week) && weekIdx + 1 < curriculumWeeks.length) {
+        const nextWeek = curriculumWeeks[weekIdx + 1];
+        selectedWeekNum = nextWeek.weekNum;
+        activeLessonIndex = 0;
+        quizIndex = 0;
+        selectedAnswer = null;
+        finishedCurrentWeekQuiz = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
       renderAll();
     }
 
     function selectWeek(weekNum) {
+      const weekIdx = curriculumWeeks.findIndex(w => w.weekNum === weekNum);
+      if (weekIdx === -1) return;
+
+      if (!isWeekUnlocked(weekIdx)) {
+        const prevWeek = curriculumWeeks[weekIdx - 1];
+        showLockNotice(`أتمّ دروس ${prevWeek.title} أولاً لفتح ${curriculumWeeks[weekIdx].title}.`);
+        return;
+      }
+
       selectedWeekNum = weekNum;
+      const week = curriculumWeeks[weekIdx];
+      const firstIncomplete = week.lessons.findIndex(l => !completedIds.includes(l.id));
+      activeLessonIndex = firstIncomplete !== -1 ? firstIncomplete : 0;
       quizIndex = 0;
       selectedAnswer = null;
       finishedCurrentWeekQuiz = false;
@@ -473,29 +550,50 @@
       const currentIdx = curriculumWeeks.findIndex(w => w.weekNum === selectedWeekNum);
       if (currentIdx !== -1 && currentIdx + 1 < curriculumWeeks.length) {
         const nextWeek = curriculumWeeks[currentIdx + 1];
-        selectWeek(nextWeek.weekNum);
+        if (!isWeekUnlocked(currentIdx + 1)) {
+          showLockNotice(`أتمّ دروس ${curriculumWeeks[currentIdx].title} أولاً للانتقال إلى ${nextWeek.title}.`);
+          return;
+        }
+        selectedWeekNum = nextWeek.weekNum;
+        activeLessonIndex = 0;
+        quizIndex = 0;
+        selectedAnswer = null;
+        finishedCurrentWeekQuiz = false;
         window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderAll();
       }
     }
 
     function renderWeeksList() {
       const container = document.getElementById('weeks-list');
-      container.innerHTML = curriculumWeeks.map(w => {
+      container.innerHTML = curriculumWeeks.map((w, idx) => {
         const active = w.weekNum === selectedWeekNum;
+        const unlocked = isWeekUnlocked(idx);
+        const doneAll = isWeekCompleted(w);
+
         return `
           <button onclick="selectWeek(${w.weekNum})"
             class="w-full text-right px-3.5 py-2.5 rounded-2xl transition flex items-center justify-between border ${
               active
                 ? 'bg-makeen-navy text-white border-makeen-navy shadow-sm'
-                : 'bg-slate-50 hover:bg-teal-50/70 text-slate-700 border-slate-200/70'
+                : unlocked
+                  ? 'bg-slate-50 hover:bg-teal-50/70 text-slate-700 border-slate-200/70'
+                  : 'bg-slate-100/80 text-slate-400 border-slate-200/60 opacity-75 cursor-not-allowed'
             }">
-            <div>
-              <div class="text-sm font-extrabold">${w.title}</div>
-              <div class="text-[11px] ${active ? 'text-sky-200' : 'text-slate-400'}">${w.dates}</div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="${!unlocked ? 'lock' : (doneAll ? 'check-circle-2' : 'calendar')}" class="w-4 h-4 ${
+                active ? 'text-amber-300' : (!unlocked ? 'text-slate-400' : 'text-makeen-teal')
+              }"></i>
+              <div>
+                <div class="text-sm font-extrabold">${w.title}</div>
+                <div class="text-[11px] ${active ? 'text-sky-200' : 'text-slate-400'}">${w.dates}</div>
+              </div>
             </div>
             <span class="text-xs font-bold px-2 py-0.5 rounded-lg ${
-              active ? 'bg-amber-400 text-makeen-navy' : 'bg-white text-makeen-blue border border-slate-200'
-            }">${w.lessons.length} دروس</span>
+              active
+                ? 'bg-amber-400 text-makeen-navy'
+                : (!unlocked ? 'bg-slate-200/70 text-slate-500' : 'bg-white text-makeen-blue border border-slate-200')
+            }">${!unlocked ? 'مقفول' : `${w.lessons.length} دروس`}</span>
           </button>
         `;
       }).join('');
@@ -505,6 +603,7 @@
       const currentIdx = curriculumWeeks.findIndex(w => w.weekNum === selectedWeekNum);
       const week = currentIdx !== -1 ? curriculumWeeks[currentIdx] : curriculumWeeks[0];
       const nextWeek = currentIdx !== -1 && currentIdx + 1 < curriculumWeeks.length ? curriculumWeeks[currentIdx + 1] : null;
+      const nextUnlocked = nextWeek ? isWeekUnlocked(currentIdx + 1) : false;
       const main = document.getElementById('main-content-area');
       const currentQ = week.quiz[Math.min(quizIndex, week.quiz.length - 1)];
 
@@ -518,16 +617,21 @@
               <h2 class="text-2xl sm:text-3xl font-extrabold">${week.title}</h2>
             </div>
             <span class="text-xs sm:text-sm font-bold bg-teal-500/30 border border-teal-300/40 px-3.5 py-1.5 rounded-2xl">
-              الأسبوع + عنوان الدرس + أسئلة مراجعة
+              ترتيب تسلسلي • أسبوع بعد أسبوع
             </span>
           </div>
         </section>
 
         <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          ${week.lessons.map(item => {
+          ${week.lessons.map((item, idx) => {
             const isDone = completedIds.includes(item.id);
+            const isCurrentFocus = idx === activeLessonIndex;
             return `
-              <div class="lesson-card bg-white rounded-3xl p-5 border ${isDone ? 'border-teal-400 bg-teal-50/20' : 'border-slate-200/90'} shadow-sm flex flex-col justify-between gap-4">
+              <div class="lesson-card bg-white rounded-3xl p-5 border ${
+                isDone
+                  ? 'border-teal-400 bg-teal-50/20'
+                  : (isCurrentFocus ? 'border-amber-400 ring-2 ring-amber-200/70' : 'border-slate-200/90')
+              } shadow-sm flex flex-col justify-between gap-4">
                 <div>
                   <div class="flex items-center justify-between gap-2 mb-2">
                     <span class="text-xs font-bold text-makeen-teal bg-teal-50 px-2.5 py-1 rounded-xl">
@@ -541,15 +645,15 @@
                 </div>
 
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <span class="text-xs text-slate-400">مراجعة تفاعلية</span>
-                  <button onclick="toggleLessonDone('${item.id}')"
+                  <span class="text-xs text-slate-400">${isCurrentFocus && !isDone ? 'الدرس الحالي' : 'مراجعة تفاعلية'}</span>
+                  <button onclick="completeLessonAndAdvance('${item.id}')"
                     class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
                       isDone
                         ? 'bg-teal-600 text-white'
-                        : 'bg-slate-100 hover:bg-teal-100 text-slate-700'
+                        : 'bg-makeen-navy hover:bg-makeen-blue text-white'
                     }">
-                    <i data-lucide="${isDone ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
-                    <span>${isDone ? 'مكتمل' : 'تحديد كمكتمل'}</span>
+                    <i data-lucide="${isDone ? 'check-circle-2' : 'arrow-left-circle'}" class="w-4 h-4"></i>
+                    <span>${isDone ? 'مكتمل' : 'إتمام والانتقال'}</span>
                   </button>
                 </div>
               </div>
@@ -608,9 +712,11 @@
               </p>
               ${nextWeek ? `
                 <button onclick="goToNextWeek()"
-                  class="px-5 py-2.5 rounded-2xl bg-makeen-navy hover:bg-makeen-blue text-white text-xs sm:text-sm font-extrabold transition inline-flex items-center gap-2">
-                  <span>الانتقال إلى ${nextWeek.title}</span>
-                  <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                  class="px-5 py-2.5 rounded-2xl bg-makeen-navy hover:bg-makeen-blue text-white text-xs sm:text-sm font-extrabold transition inline-flex items-center gap-2 ${
+                    !nextUnlocked ? 'opacity-60' : ''
+                  }">
+                  <i data-lucide="${nextUnlocked ? 'arrow-left' : 'lock'}" class="w-4 h-4"></i>
+                  <span>${nextUnlocked ? `الانتقال إلى ${nextWeek.title}` : `أتمّ دروس ${week.title} لفتح ${nextWeek.title}`}</span>
                 </button>
               ` : `
                 <p class="text-xs sm:text-sm font-bold text-teal-800">مبارك! أنهيت جميع الأسابيع حتى الأسبوع الخامس والعشرين.</p>
